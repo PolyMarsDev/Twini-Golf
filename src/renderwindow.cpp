@@ -62,9 +62,7 @@ void RenderWindow::render(int x, int y, SDL_Texture* p_tex)
 	SDL_Rect src; 
 	src.x = 0;
 	src. y = 0;
-	src.w;
-	src.h;
-
+	
 	SDL_QueryTexture(p_tex, NULL, NULL, &src.w, &src.h);
 
 	SDL_Rect dst;
@@ -110,8 +108,8 @@ void RenderWindow::renderCenter(float p_x, float p_y, const char* p_text, TTF_Fo
 		src.h = surfaceMessage->h; 
 
 		SDL_Rect dst;
-		dst.x = 640/2 - src.w/2 + p_x;
-		dst.y = 480/2 - src.h/2 + p_y;
+		dst.x = 640/2 - src.w/2 + static_cast<int>(p_x);
+		dst.y = 480/2 - src.h/2 + static_cast<int>(p_y);
 		dst.w = src.w;
 		dst.h = src.h;
 

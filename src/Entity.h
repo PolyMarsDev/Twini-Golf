@@ -27,9 +27,9 @@ public:
 	void update(double deltaTime);
 	SDL_Rect getCurrentFrame();
 private:
-	Vector2f pos;
-	float angle = 0;
-	Vector2f scale = Vector2f(1, 1);
-	SDL_Rect currentFrame;
 	SDL_Texture* tex;
+	Vector2f pos;
+	Vector2f scale = Vector2f(1, 1);
+	float angle = 0;
+	SDL_Rect currentFrame = SDL_Rect{.x=0, .y=0, .w=32, .h=32};
 };

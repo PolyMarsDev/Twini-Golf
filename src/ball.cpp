@@ -63,7 +63,7 @@ void Ball::update(double deltaTime, bool mouseDown, bool mousePressed, std::vect
         {
             setPos(getPos().x, getPos().y -= 0.1*deltaTime);
         }
-        setScale(getScale().x - 0.001*deltaTime, getScale().y - 0.001*deltaTime);
+        setScale(std::max(0., getScale().x - 0.001*deltaTime), std::max(0.,getScale().y - 0.001*deltaTime));
         return;
     }
     
@@ -156,7 +156,7 @@ void Ball::update(double deltaTime, bool mouseDown, bool mousePressed, std::vect
             canMove = true;
         }
 
-        if (getPos().x + getCurrentFrame().w > 640/(2 - index))
+        if (static_cast<int>(getPos().x) + getCurrentFrame().w > 640/(2 - index))
         {
             setVelocity(-abs(getVelocity().x), getVelocity().y);
             dirX = -1;
