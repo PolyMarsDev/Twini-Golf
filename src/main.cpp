@@ -17,8 +17,8 @@ bool init()
 		std::cout << "HEY.. SDL_Init HAS FAILED. SDL_ERROR: " << SDL_GetError() << std::endl;
 	if (!(IMG_Init(IMG_INIT_PNG)))
 		std::cout << "IMG_init has failed. Error: " << SDL_GetError() << std::endl;
-	if (!(TTF_Init()))
-		std::cout << "TTF_init has failed. Error: " << SDL_GetError() << std::endl;
+	if (TTF_Init())
+		std::cout << "TTF_init has failed. Error: " << TTF_GetError() << std::endl;
 	Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048);
 	return true;
 }
@@ -44,7 +44,7 @@ SDL_Texture* powerMeterTexture_overlay = window.loadTexture("res/gfx/powermeter_
 SDL_Texture* logoTexture = window.loadTexture("res/gfx/logo.png");
 SDL_Texture* click2start = window.loadTexture("res/gfx/click2start.png");
 SDL_Texture* endscreenOverlayTexture = window.loadTexture("res/gfx/end.png");
-SDL_Texture* splashBgTexture = window.loadTexture("res/gfx/splashbg.png");
+SDL_Texture* splashBgTexture = window.loadTexture("res/gfx/splashBg.png");
 
 Mix_Chunk* chargeSfx = Mix_LoadWAV("res/sfx/charge.mp3");
 Mix_Chunk* swingSfx = Mix_LoadWAV("res/sfx/swing.mp3");
@@ -59,6 +59,9 @@ TTF_Font* font24 = TTF_OpenFont("res/font/font.ttf", 24);
 
 Ball balls[2] = {Ball(Vector2f(0, 0), ballTexture, pointTexture, powerMeterTexture_FG, powerMeterTexture_BG, 0), Ball(Vector2f(0, 0), ballTexture, pointTexture, powerMeterTexture_FG, powerMeterTexture_BG, 1)};
 std::vector<Hole> holes = {Hole(Vector2f(0, 0), holeTexture), Hole(Vector2f(0, 0), holeTexture)};
+
+std::string strokeText;
+std::string levelText;
 
 std::vector<Tile> loadTiles(int level)
 {
@@ -148,7 +151,7 @@ void loadLevel(int level)
 	}
 	balls[0].setVelocity(0, 0);
 	balls[1].setVelocity(0,0);
-    balls[0].setScale(1, 1);
+	balls[0].setScale(1, 1);
 	balls[1].setScale(1, 1);
 	balls[0].setWin(false);
 	balls[1].setWin(false);
@@ -206,9 +209,8 @@ const char* getStrokeText()
 	{
 		biggestStroke = balls[0].getStrokes();
 	}
-	std::string s = std::to_string(biggestStroke);
-	s = "STROKES: " + s;
-	return s.c_str();
+	strokeText = "STROKES: " + std::to_string(biggestStroke);
+	return strokeText.c_str();
 }
 
 const char* getLevelText(int side)
@@ -218,9 +220,8 @@ const char* getLevelText(int side)
 	{
 		tempLevel++;
 	}
-	std::string s = std::to_string(tempLevel);
-	s = "HOLE: " + s;
-	return s.c_str();
+	levelText = "HOLE: " + std::to_string(tempLevel);
+	return levelText.c_str();
 }
 
 void update()
